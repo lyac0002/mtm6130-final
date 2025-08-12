@@ -1,0 +1,251 @@
+/* =========================================================
+   Three Star Media — Responsive Single Page
+   Author: (you)
+   Notes: one CSS file, mobile-first, grid + flex, 760px+ MQ
+   Palette: #c78c06 (gold), #ffe6ac (pale), #222 (ink), #fff
+   Max container width: 1200px
+========================================================= */
+
+/* ---------- 1) Reset / Base ---------- */
+/* A tiny modern reset */
+*,*::before,*::after{ box-sizing:border-box; }
+html:focus-within{ scroll-behavior:smooth; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:"Open Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height:1.6;
+  color:#222;
+  background:#fff;
+}
+img{ max-width:100%; display:block; height:auto; }
+a{ color:inherit; text-decoration:none; }
+button,input,textarea{ font:inherit; }
+ul{ margin:0; padding:0; list-style:none; }
+h1,h2,h3{ line-height:1.25; margin:0 0 .5rem 0; }
+
+/* Container rule for all main blocks (header/sections/footer) */
+header, section, footer{
+  max-width:1200px;
+  margin-inline:auto;
+  padding-inline:16px;
+}
+
+/* Theme tokens */
+:root{
+  --ink:#222;
+  --gold:#c78c06;
+  --pale:#ffe6ac;
+  --white:#fff;
+  --border:#e6e6e6;
+  --shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+/* Shared button style */
+.btn, .banner-text a, .services a, .vision .text a, .contact-form button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:4px;
+  background:var(--gold);
+  color:#000;
+  font-weight:700;
+  border:0;
+  box-shadow:var(--shadow);
+  transition:filter .2s ease, transform .1s ease;
+}
+.btn:hover, .banner-text a:hover, .services a:hover, .vision .text a:hover, .contact-form button:hover{
+  filter:brightness(.95);
+  transform:translateY(-1px);
+}
+
+/* ---------- 2) Header / Nav (Flex) ---------- */
+header{ padding-block:0; }
+header::before{
+  /* gold strip like the mockup */
+  content:"";
+  display:block;
+  height:48px;
+  background:var(--gold);
+  margin-inline:-16px;
+}
+
+header .logo{ position:relative; margin-top:-36px; }
+header .logo img{ width:56px; height:auto; }
+
+nav{
+  margin-top:8px;
+  background:#333;            /* darker than #222 for contrast */
+  color:#fff;
+  border-radius:4px;
+}
+nav ul{
+  display:flex;               /* FLEXBOX requirement */
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 16px;
+  padding:10px 12px;
+}
+nav a{
+  color:#fff;
+  padding:6px 10px;
+  border-radius:3px;
+}
+nav a[aria-current="page"], nav a:hover{ background:rgba(255,255,255,.08); }
+nav form{ margin-left:auto; display:flex; align-items:center; gap:6px; }
+nav input[type="search"]{
+  padding:8px 10px; border-radius:4px; border:1px solid #555; background:#2f2f2f; color:#fff;
+}
+nav button{ padding:8px 10px; border-radius:4px; border:1px solid #444; background:#3a3a3a; color:#fff; cursor:pointer; }
+
+/* ---------- 3) Banner (full-bleed) ---------- */
+.banner{ max-width:none; padding:0; position:relative; }
+.banner > img{
+  width:100%;
+  height: clamp(260px, 45vw, 520px);
+  object-fit:cover;
+  filter:brightness(.55);
+}
+.banner-text{
+  position:absolute; inset:0;
+  display:grid; align-content:center; justify-items:start;
+  padding:24px clamp(16px,6vw,64px);
+  color:#fff;
+}
+.banner-text h1{ font-weight:800; font-size:clamp(28px,5vw,48px); margin-bottom:8px; }
+.banner-text p{ max-width:min(70ch,90%); margin:0 0 16px 0; color:#f2f2f2; }
+
+/* ---------- 4) About Us (card) ---------- */
+.about-us{
+  display:grid; grid-template-columns:1fr; gap:18px;
+  align-items:center;
+  background:var(--pale);
+  border:1px solid #e9d79f;
+  border-radius:6px;
+  box-shadow:var(--shadow);
+  padding-block:24px;
+  margin-top:16px;
+}
+.about-us img{ border-radius:6px; object-fit:cover; }
+.about-us .text p{ margin:0; }
+
+/* ---------- 5) Services (Grid) ---------- */
+.services{ padding-block:28px; }
+.services h2{ margin-bottom:12px; }
+
+.services > div{
+  /* each card (digital, marketing, etc.) */
+  background:var(--pale);
+  border:1px solid #e9d79f;
+  border-bottom:3px solid var(--gold);
+  border-radius:6px;
+  padding:14px;
+  display:grid;                /* GRID requirement (card internal) */
+  gap:10px;
+  box-shadow:var(--shadow);
+}
+.services > div h3{ margin:6px 0 0 0; }
+.services > div p{ margin:0 0 8px 0; }
+
+/* ---------- 6) Vision (full strip) ---------- */
+.vision{ max-width:none; padding:0; position:relative; }
+.vision > img{
+  width:100%;
+  height: clamp(200px, 35vw, 340px);
+  object-fit:cover;
+}
+.vision .text{
+  position:absolute; inset:0;
+  display:grid; align-content:center; justify-items:start;
+  padding:24px clamp(16px,6vw,64px);
+  color:#fff;
+  background:linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,0) 60%);
+}
+
+/* ---------- 7) Team (Grid) ---------- */
+.our-team{ padding-block:28px; }
+.our-team h2{ margin-bottom:12px; }
+.our-team .member1,
+.our-team .member2{
+  display:grid; grid-template-columns:1fr; gap:14px;
+  background:var(--pale);
+  border:1px solid #e9d79f;
+  border-radius:6px; overflow:hidden;
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+
+/* ---------- 8) Contact / Map ---------- */
+.contact-us{ padding-block:28px; }
+.contact-us h2{ margin-bottom:12px; }
+.contact-container{ display:grid; grid-template-columns:1fr; gap:18px; }
+.contact-form form{ display:grid; gap:10px; }
+.contact-form label{ font-weight:600; }
+.contact-form input, .contact-form textarea{
+  padding:10px 12px; border:1px solid var(--border); border-radius:4px; background:#fff;
+}
+.contact-form button{ width:max-content; }
+
+/* ---------- 9) Hours table ---------- */
+.hours{ padding-block:28px; }
+.hours h2{ margin-bottom:12px; }
+.hours table{ width:100%; border-collapse:collapse; border:1px solid var(--border); }
+.hours th, .hours td{ padding:10px 12px; border:1px solid var(--border); text-align:left; }
+.hours thead th{ background:var(--pale); }
+
+/* ---------- 10) Footer ---------- */
+footer{
+  background:#222;
+  color:#fff;
+  padding:24px 16px;
+  text-align:center;
+  margin-top:24px;
+}
+footer p{ margin:.25rem 0; color:#eaeaea; }
+
+/* ---------- 11) Accessibility helper ---------- */
+.visually-hidden{
+  position:absolute !important;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0);
+  white-space:nowrap; border:0;
+}
+
+/* =========================================================
+   760px+ (Desktop / Tablet) — MIN-WIDTH MEDIA QUERY
+   - satisfies requirement to add MQ at 760px
+========================================================= */
+@media (min-width: 760px){
+
+  /* Header layout breathes more on wide */
+  nav ul{ gap:12px 20px; padding:12px 16px; }
+  header .logo img{ width:64px; }
+
+  /* About two-column */
+  .about-us{
+    grid-template-columns: 1fr 1.1fr;   /* image | text */
+    padding-block:32px;
+  }
+
+  /* Services grid: 3 columns (with heading spanning) */
+  .services{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);   /* CSS GRID across the section */
+    gap:18px;
+  }
+  .services > h2{ grid-column:1 / -1; margin-bottom:0; }
+
+  /* Team: image left, text right */
+  .our-team .member1,
+  .our-team .member2{
+    grid-template-columns: 380px 1fr;
+  }
+
+  /* Contact: form | map side by side */
+  .contact-container{
+    grid-template-columns: 1fr 1fr;
+    align-items:start;
+  }
+}
